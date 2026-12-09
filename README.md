@@ -1,88 +1,65 @@
-# AQ. Portfolio — V4 Complete Professional Edition
+# AQ — Abdulrahman Al-Qasmi
 
-**Abdulrahman Mohammed Al-Qasmi / عبدالرحمن محمد القاسمي**
+A bilingual Arabic/English portfolio focused on administration, data and reporting, and digital project coordination. The scientific background, current mud logging role, 20 certificate previews and original visual archive remain available.
 
-A responsive bilingual personal portfolio, developed in Next.js 15, React 19 and TypeScript. Dark-charcoal / champagne identity, accessible Arabic and English, a curated certificate directory, original photographs and **two downloadable A4 CV PDFs**.
+## Preview
 
-## تشغيل المشروع على MacBook / Run locally
+| Arabic — desktop                                          | English — desktop                                          |
+| --------------------------------------------------------- | ---------------------------------------------------------- |
+| ![Arabic desktop](docs/previews/portfolio-ar-desktop.png) | ![English desktop](docs/previews/portfolio-en-desktop.png) |
 
-1. Install the **Node.js LTS** version (Node 22 recommended): https://nodejs.org/
-2. Open this folder (containing `package.json`) in VS Code.
-3. In VS Code choose **Terminal → New Terminal**.
-4. Run:
+| Arabic — mobile                                         | English — mobile                                         |
+| ------------------------------------------------------- | -------------------------------------------------------- |
+| ![Arabic mobile](docs/previews/portfolio-ar-mobile.png) | ![English mobile](docs/previews/portfolio-en-mobile.png) |
 
-```bash
-npm install
-npm run verify
+## Local development
+
+Node.js 22.18+ is recommended (native TypeScript support is used only by the CV generator).
+
+```sh
+npm ci
 npm run dev
 ```
 
-5. Open **http://localhost:3000**.
+Arabic is the initial language. The switch updates document language, text direction and a shareable `?lang=en` / `?lang=ar` URL. An explicit URL choice takes priority over the saved preference. Fonts are served locally.
 
-Click **عربي / EN** to switch the site language and direction. The selected language is saved in the browser.
+## Production build and tests
 
-### Test a production export
-
-```bash
+```sh
+npm run verify
 npm run typecheck
-npm run build
+NEXT_PUBLIC_BASE_PATH=/abdulrahman-portfolio npm run build
+npx playwright install chromium
+npm test
 ```
 
-Next.js creates an `out/` folder for a fully static website. The site does not need server-side rendering, a database or API keys. A Node.js internet connection is needed the first time for installing dependencies; the online Google font has system font fallbacks.
+The test server mounts `out/` at `/abdulrahman-portfolio/`, matching GitHub Pages rather than testing only the root URL. Eleven browser tests cover both languages at 320, 390, 768 and 1440 pixels, images, certificate search/filtering, keyboard focus, modal dismissal, CV downloads, mobile menu, reduced motion and automated WCAG A/AA checks. Automated checks do not replace a full assistive-technology audit.
 
-## GitHub Pages — النشر
+To use an existing Chrome installation on macOS:
 
-1. Create a **public** GitHub repository (example: `abdulrahman-portfolio`).
-2. Upload **the contents of this folder**, including the hidden `.github/` directory, into the repository root. Do not upload the ZIP as a single file.
-3. In GitHub, open **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-4. Push code to the **main** branch, or open **Actions → Deploy AQ Portfolio to GitHub Pages → Run workflow**.
-5. Once the deployment succeeds, the site will be at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
-
-The GitHub Actions workflow automatically selects the correct base path for both normal repositories and `USERNAME.github.io` repositories, checks assets, runs TypeScript verification and exports the static site.
-
-> **Important:** The installation and Next.js production build could not be run in the creation environment due to restricted npm registry connectivity. Source syntax, linked assets, PDF integrity and static CSS layouts were checked independently. Run the two build commands above before the public deployment; fix any errors that appear rather than assuming the build is guaranteed.
-
-## File map / تنظيم الملفات
-
-```text
-src/app/                  Next.js app, metadata, global CSS, AQ favicon
-src/components/Portfolio.tsx  Responsive, interactive site components
-src/data/portfolio.ts     Bilingual content + selected credential data
-public/images/            Original supplied portraits / brand material
-public/certificates/      Curated preview images (not original PDFs)
-public/documents/         Abdulrahman_AlQasmi_CV_AR.pdf
-                          Abdulrahman_AlQasmi_CV_EN.pdf
-scripts/verify-assets.mjs Automatic public asset + privacy checks
-.github/workflows/        GitHub Pages continuous deployment
+```sh
+PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' npm test
 ```
 
-## Certificate safety
+`NEXT_PUBLIC_BASE_PATH` is the single source for framework bundles, image URLs and document links. It defaults to the repository name in GitHub Actions and to the root during local development.
 
-This repository **intentionally excludes**:
-- The medical/insurance cash form from the uploaded archive.
-- The HSE passport PDF/preview that contains personal ID, QR code and verification information.
-- Original certificate PDFs and the four source CVs.
-- Private oilfield data, client records and fictional case studies.
+## CVs and source records
 
-The public website displays **20 vetted certificate/participation preview images** with readable bilingual titles and category filters. Note that many of these items represent activities or recognition rather than professional licences; the text distinguishes them.
+- Current: `public/documents/Abdulrahman_AlQasmi_CV_AR.pdf` and `Abdulrahman_AlQasmi_CV_EN.pdf`.
+- Printable HTML versions are alongside the PDFs, with embedded fonts.
+- Original CVs are preserved byte-for-byte in `public/documents/originals/`.
+- [Content provenance and editorial decisions](docs/source-records/README.md).
 
-## Content and editorial accuracy
+Regenerate with `npm run cv:build` after installing the Playwright browser. The generator checks for content overflowing into the footer. Review every page after changes. CV previews are in `docs/previews/`.
 
-- CV data is based on the **four supplied source PDFs**.
-- The Nizwa Energy start date is **July 2026**, as directly confirmed by the owner (some source CVs show June 2026).
-- Public contact details: `alqasimi68@gmail.com`, `+968 9404 2762`, `linkedin.com/in/abdulrahman-alqasmi/`.
-- No GitHub account URL was invented.
-- The original upload had empty geology / GIS / design case-study folders. This edition only displays supplied personal identity imagery and photographs. Add additional verified, permission-cleared projects later in `src/data/portfolio.ts` and `public/images/`.
+## GitHub Pages
 
-## Accessibility / التوافق
+Expected site address: <https://abdulrahmanalqasmi.github.io/abdulrahman-portfolio/>.
 
-- `dir="rtl"` and language labels switch with Arabic/English.
-- Keyboard-accessible menus, filter controls, image previews; Escape to close modal.
-- Reduced-motion preferences respected.
-- Responsive CSS at 1350px, 1050px, 760px and 480px.
-- Native `mailto:`, `tel:` and external LinkedIn links.
-- Preview thumbnails rather than loading entire PDF documents.
+The original build succeeded; the first deployment failed with `404 Not Found` because Pages was not enabled. The second attempt of run [43774747110](https://github.com/ABDULRAHMANALQASMI/abdulrahman-portfolio/actions/runs/43774747110) successfully deployed. The old failure is historical, not an ongoing compilation error.
 
-## Notes
+In **Settings → Pages**, keep **Source: GitHub Actions**. Pull requests run validation only. Merging to `main` runs the same checks, configures Pages, uploads `out/` and deploys through the `github-pages` environment. If Pages is disabled again, enable it in repository settings; the workflow does not attempt to grant itself repository administration permission.
 
-Avoid committing private CV drafts, confidential geological reports, ID cards or sensitive personal files to a public repository. If changes are needed, edit `src/data/portfolio.ts`, `src/components/Portfolio.tsx` and `src/app/globals.css`.
+## Accessibility and privacy
+
+Semantic sections, visible keyboard focus, skip navigation, native modal dialog with contained focus and focus restoration, localized labels, sufficient text contrast and reduced-motion support are included. All content is visible without scroll animations. Confidential wellsite information, IDs and sensitive certificate previews remain excluded. Contact links are direct email, telephone and LinkedIn links; no contact form or tracking service is used.
