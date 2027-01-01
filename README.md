@@ -2,6 +2,10 @@
 
 A bilingual Arabic/English portfolio focused on operations, data, and digital projects. The scientific background, current mud logging role, 21 certificate previews and original visual archive remain available.
 
+## AQ Motion 2027 (V7)
+
+A complete spatial-glass redesign with cinematic dark appearance, floating navigation, responsive project showcases, lightweight perspective and pointer motion, scroll progress, an accessible independent motion toggle and reduced-motion support. All original files, certificates, projects and CVs are preserved.
+
 ## AQ 2027 (V6)
 
 A refined editorial layout puts two original digital tools first, improves the bilingual visual hierarchy and adds Huawei ICT Academy’s Overview of AI completion certificate (6 December 2026, verification code and QR withheld). All previous portfolio images, certificates and CV history remain preserved.

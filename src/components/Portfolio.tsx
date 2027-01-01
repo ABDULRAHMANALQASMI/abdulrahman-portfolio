@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { usePortfolioMotion } from "./usePortfolioMotion";
 import {
   ArrowUpRight,
   ArrowDown,
@@ -21,6 +22,10 @@ import {
   Globe2,
   ChevronLeft,
   ChevronRight,
+  Sparkles,
+  Pause,
+  Play,
+  Layers3,
 } from "lucide-react";
 import {
   identity,
@@ -214,6 +219,24 @@ const icons = [FileText, Database, CalendarCheck, Compass];
 
 export default function Portfolio() {
   const [locale, setLocale] = useState<Locale>("ar");
+  const portfolio = useRef<HTMLDivElement>(null);
+  const [motionEnabled, setMotionEnabled] = useState(true);
+  const [systemReducedMotion, setSystemReducedMotion] = useState(false);
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const change = () => setSystemReducedMotion(preference.matches);
+    change();
+    preference.addEventListener("change", change);
+    try { if (localStorage.getItem("aq-motion") === "off") setMotionEnabled(false); } catch {}
+    return () => preference.removeEventListener("change", change);
+  }, []);
+  function toggleMotion() {
+    setMotionEnabled(previous => {
+      try { localStorage.setItem("aq-motion", previous ? "off" : "on"); } catch {}
+      return !previous;
+    });
+  }
+  usePortfolioMotion(portfolio, motionEnabled && !systemReducedMotion);
   const [menu, setMenu] = useState(false);
   const [category, setCategory] = useState<"all" | CertificateCategory>("all");
   const [query, setQuery] = useState("");
@@ -285,7 +308,9 @@ export default function Portfolio() {
     history.replaceState(null, "", u);
   }
   return (
-    <div className="portfolio">
+    <div className="portfolio aq-motion" ref={portfolio}>
+      <div className="ambient-stage" aria-hidden="true"><i/><i/><i/></div>
+      <div className="scroll-progress" aria-hidden="true"><i/></div>
       <a className="skip" href="#main">
         {t.skip}
       </a>
@@ -314,6 +339,17 @@ export default function Portfolio() {
           </nav>
           <div className="header-controls">
             <button
+              className="motion-toggle"
+              onClick={toggleMotion}
+              disabled={systemReducedMotion}
+              aria-pressed={motionEnabled && !systemReducedMotion}
+              aria-label={locale === "ar" ? "الحركة والمؤثرات" : "Motion effects"}
+              title={locale === "ar" ? "تشغيل أو إيقاف المؤثرات" : "Toggle motion effects"}
+            >
+              {motionEnabled && !systemReducedMotion ? <Pause size={15} /> : <Play size={15} />}
+              <span>{locale === "ar" ? "الحركة" : "Motion"}</span>
+            </button>
+            <button
               className="language"
               onClick={toggle}
               lang={locale === "ar" ? "en" : "ar"}
@@ -335,7 +371,9 @@ export default function Portfolio() {
       </header>
       <main id="main" tabIndex={-1}>
         <section id="home" className="hero wrap">
+          <div className="hero-orbit" aria-hidden="true"><i/><i/><i/><span>AQ.</span></div>
           <div className="hero-copy">
+            <div className="edition-pill" dir="ltr"><Sparkles size={14}/><span>AQ / MOTION EDITION</span><b>2027</b></div>
             <p className="eyebrow">
               <span />
               {t.label}
@@ -371,7 +409,10 @@ export default function Portfolio() {
               {t.location}
             </p>
           </div>
-          <div className="portrait-composition">
+          <div className="portrait-composition" data-depth>
+            <div className="portrait-glow" aria-hidden="true"/>
+            <div className="portrait-orbit" aria-hidden="true"><i/><i/><i/></div>
+            <div className="portrait-card">
             <div className="portrait-rule" aria-hidden="true" />
             <div className="portrait">
               <img
@@ -392,7 +433,17 @@ export default function Portfolio() {
             <div className="portrait-stamp" aria-hidden="true">
               AQ<span>.</span>
             </div>
+            </div>
+            <div className="floating-card floating-location">
+              <span className="floating-icon"><Compass size={21}/></span>
+              <span><small>{locale === "ar" ? "عُمان" : "SULTANATE OF OMAN"}</small><strong>{locale === "ar" ? "صحم · مسقط" : "Saham · Muscat"}</strong></span>
+            </div>
+            <div className="floating-card floating-discipline">
+              <span className="floating-icon"><Layers3 size={21}/></span>
+              <span><small>{locale === "ar" ? "مجالات العمل" : "MULTIDISCIPLINARY"}</small><strong>{locale === "ar" ? "بيانات · تصميم · عمليات" : "Data · Design · Operations"}</strong></span>
+            </div>
           </div>
+          <a className="hero-scroll" href="#projects"><span>{locale === "ar" ? "استكشف أعمالي" : "Scroll to explore"}</span><ArrowDown size={18}/></a>
         </section>
         <div className="focus-strip">
           <div className="wrap focus-inner">
@@ -405,7 +456,7 @@ export default function Portfolio() {
           </div>
         </div>
         <section id="projects" className="section wrap featured-projects">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <div>
               <p className="eyebrow">{locale === "ar" ? "٠١ / مشاريع مختارة" : "01 / SELECTED PROJECTS"}</p>
               <h2>{locale === "ar" ? "أفكار تتحوّل إلى أدوات." : "Ideas turned into useful tools."}</h2>
@@ -414,12 +465,14 @@ export default function Portfolio() {
           </div>
           <div className="featured-grid">
             {digitalProjects.map((p, index) => (
-              <article className="feature-card" key={p.id}>
-                <a href={p.url} target="_blank" rel="noreferrer" className="feature-image" aria-label={p.title[locale]}>
-                  <div className="preview-chrome" aria-hidden="true"><i/><i/><i/><span>AQ / 0{index + 1}</span></div>
+              <article className={"feature-card feature-" + p.id} key={p.id} data-reveal>
+                <a href={p.url} target="_blank" rel="noreferrer" className="feature-image" aria-label={p.title[locale]} data-depth>
+                  <div className="project-index" aria-hidden="true" dir="ltr">0{index + 1} / PROJECT</div>
+                  <div className="preview-chrome" aria-hidden="true"><i/><i/><i/><span>{p.id === "gis" ? "GEO//OMAN" : "MUDLOG / STUDIO"}</span></div>
                   <img src={asset(p.image)} alt={p.title[locale]} width="1100" height="688" loading="lazy"/>
                 </a>
                 <div className="feature-copy">
+                  <div className="feature-status"><span/>{locale === "ar" ? "مشروع تفاعلي" : "INTERACTIVE PROJECT"}</div>
                   <p className="eyebrow">{p.category[locale]}</p>
                   <h3>{p.title[locale]}</h3>
                   <p>{p.description[locale]}</p>
@@ -435,7 +488,7 @@ export default function Portfolio() {
             ))}
           </div>
         </section>
-        <section id="about" className="section wrap about">
+        <section id="about" className="section wrap about" data-reveal>
           <div>
             <p className="eyebrow">{t.aboutLabel}</p>
             <h2>{t.about}</h2>
@@ -450,7 +503,7 @@ export default function Portfolio() {
                 </span>
               ))}
             </div>
-            <div className="about-education">
+            <div className="about-education" data-depth>
               <GraduationCap size={23} />
               <div>
                 <strong>{education.degree[locale]}</strong>
@@ -463,7 +516,7 @@ export default function Portfolio() {
         </section>
         <section id="capabilities" className="section capabilities">
           <div className="wrap">
-            <div className="section-heading">
+            <div className="section-heading" data-reveal>
               <div>
                 <p className="eyebrow">{t.skillsLabel}</p>
                 <h2>{t.skills}</h2>
@@ -474,7 +527,7 @@ export default function Portfolio() {
               {expertise.map((e, i) => {
                 const Icon = icons[i];
                 return (
-                  <article className="skill" key={e.id}>
+                  <article className="skill" key={e.id} data-reveal>
                     <div className="skill-top">
                       <Icon size={25} />
                       <span dir="ltr">/{e.id}</span>
@@ -495,7 +548,7 @@ export default function Portfolio() {
           </div>
         </section>
         <section id="experience" className="section wrap">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <div>
               <p className="eyebrow">{t.expLabel}</p>
               <h2>{t.exp}</h2>
@@ -511,7 +564,7 @@ export default function Portfolio() {
             </aside>
             <div className="jobs">
               {experience.map((job, i) => (
-                <article className="job" key={job.role.en}>
+                <article className="job" key={job.role.en} data-reveal>
                   <p className="job-kind">
                     {i === 0 ? t.current : i === 1 ? t.related : ""}
                   </p>
@@ -534,7 +587,7 @@ export default function Portfolio() {
           </div>
         </section>
         <section id="work" className="section wrap">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <div>
               <p className="eyebrow">{t.workLabel}</p>
               <h2>{t.work}</h2>
@@ -543,12 +596,13 @@ export default function Portfolio() {
           </div>
           <div className="work-grid">
             {projects.map((p) => (
-              <article className="work" key={p.id}>
+              <article className="work" key={p.id} data-reveal>
                 <a
                   href={asset(p.image)}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${p.title[locale]} · ${t.original}`}
+                  data-depth
                 >
                   <img
                     src={asset(p.image)}
@@ -591,13 +645,13 @@ export default function Portfolio() {
         </section>
         <section id="credentials" className="section credentials">
           <div className="wrap">
-            <div className="section-heading">
+            <div className="section-heading" data-reveal>
               <div>
                 <p className="eyebrow">{t.credsLabel}</p>
                 <h2>{t.creds}</h2>
               </div>
             </div>
-            <article className="education">
+            <article className="education" data-reveal>
               <div className="education-icon">
                 <GraduationCap size={36} />
               </div>
@@ -613,7 +667,7 @@ export default function Portfolio() {
                 SQU
               </span>
             </article>
-            <div className="cert-heading">
+            <div className="cert-heading" data-reveal>
               <div>
                 <h3>{t.certs}</h3>
                 <p>{t.certSub}</p>
@@ -700,7 +754,7 @@ export default function Portfolio() {
           </div>
         </section>
         <section id="contact" className="section contact">
-          <div className="wrap contact-grid">
+          <div className="wrap contact-grid" data-reveal>
             <div>
               <p className="eyebrow">{t.contactLabel}</p>
               <h2>{t.contact}</h2>
@@ -722,6 +776,7 @@ export default function Portfolio() {
               </div>
             </div>
             <div className="cv-card">
+              <span className="edition-pill cv-edition" dir="ltr">AQ / CV 2027</span>
               <FileText size={34} />
               <h3>{t.cvTitle}</h3>
               <p>{t.cvSub}</p>
@@ -751,7 +806,7 @@ export default function Portfolio() {
         <a className="brand" href="#home" aria-label={t.top} dir="ltr">
           AQ.
         </a>
-        <p>© 2027 {t.rights}</p>
+        <p>© 2027 {t.rights} · AQ Motion</p>
         <a href="#home">
           {t.top}
           <ArrowUp size={17} />
