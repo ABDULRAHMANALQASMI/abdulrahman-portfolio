@@ -1,7 +1,7 @@
 /**
  * Public portfolio data, curated from the owner's four CV files and certificate archive.
  * Do not add client names, private wellsite data, IDs, private certificates or unverified claims.
- * Date of Nizwa Energy appointment uses the owner's explicit correction: July 2026.
+ * V6 incorporates the owner's January 2027 portfolio review and approved updates.
  */
 export type Locale = "en" | "ar";
 export type Localized = { en: string; ar: string };
@@ -12,8 +12,8 @@ export const identity = {
   name: { en: "Abdulrahman Mohammed Al-Qasmi", ar: "عبدالرحمن محمد القاسمي" },
   shortName: "ABDULRAHMAN AL-QASMI",
   title: {
-    en: "Administration · Data & Reporting · Project Coordination",
-    ar: "الإدارة · البيانات والتقارير · تنسيق المشاريع",
+    en: "Operations · Data · Digital Projects",
+    ar: "العمليات · البيانات · المشاريع الرقمية",
   },
   location: {
     en: "Saham / Muscat, Sultanate of Oman",
@@ -49,17 +49,17 @@ export const expertise: {
     id: "02",
     title: { en: "Data & reporting", ar: "البيانات وإعداد التقارير" },
     description: {
-      en: "Data collection, quality control and structured reporting, with Python practice and basic knowledge of SQL and Power BI.",
-      ar: "جمع البيانات وضبط جودتها وإعداد التقارير المنظمة، مع ممارسة Python ومعرفة أساسية بـ SQL وPower BI.",
+      en: "Data collection, quality control and structured reporting. Strong Excel proficiency, foundational Python and basic SQL and Power BI.",
+      ar: "جمع البيانات وضبط جودتها وإعداد التقارير المنظمة، مع إجادة قوية لبرنامج Excel، ومعرفة تأسيسية بـ Python وأساسية بـ SQL وPower BI.",
     },
-    tags: ["Data quality", "Python", "SQL / Power BI · basic"],
+    tags: ["Excel · proficient", "Python · foundational", "SQL / Power BI · basic"],
   },
   {
     id: "03",
     title: { en: "Digital project coordination", ar: "تنسيق المشاريع الرقمية" },
     description: {
       en: "Following up project tasks, schedules and documentation, alongside visual materials for educational and institutional initiatives.",
-      ar: "متابعة مهام المشاريع والجداول والوثائق، وإعداد مواد بصرية للمبادرات التعليمية والمؤسسية.",
+      ar: "متابعة مهام المشاريع والجداول والوثائق، وإعداد أكثر من ١٠ مواد بصرية للمبادرات التعليمية والمؤسسية.",
     },
     tags: ["Coordination", "Documentation", "Visual communication"],
   },
@@ -87,7 +87,7 @@ export const experience: {
   {
     role: { en: "Mud Logger", ar: "مسجّل بيانات آبار النفط والغاز" },
     org: { en: "Nizwa Energy", ar: "شركة نزوى للطاقة" },
-    period: { en: "Jul 2026 — Present", ar: "يوليو ٢٠٢٦ — حتى الآن" },
+    period: { en: "Jun 2026 — Present", ar: "يونيو ٢٠٢٦ — حتى الآن" },
     description: {
       en: "Wellsite geology and operational data monitoring.",
       ar: "الجيولوجيا الميدانية ومراقبة البيانات التشغيلية.",
@@ -143,8 +143,8 @@ export const experience: {
         ar: "متابعة المهام والجداول الزمنية ووثائق المشاريع.",
       },
       {
-        en: "Created visual materials for educational and institutional initiatives.",
-        ar: "إعداد مواد بصرية للمبادرات التعليمية والمؤسسية.",
+        en: "Created 10+ visual materials for educational and institutional initiatives.",
+        ar: "إعداد أكثر من ١٠ مواد بصرية للمبادرات التعليمية والمؤسسية.",
       },
     ],
   },
@@ -152,8 +152,8 @@ export const experience: {
 
 export const education = {
   degree: {
-    en: "Bachelor of Science in Geology",
-    ar: "بكالوريوس العلوم في الجيولوجيا",
+    en: "Bachelor of Science in Earth Sciences (Geology)",
+    ar: "بكالوريوس العلوم في علوم الأرض (الجيولوجيا)",
   },
   school: { en: "Sultan Qaboos University", ar: "جامعة السلطان قابوس" },
   graduation: { en: "February 2026", ar: "فبراير ٢٠٢٦" },
@@ -220,6 +220,41 @@ export const gallery: { image: string; alt: Localized; shape?: string }[] = [
   },
 ];
 
+export const digitalProjects: {
+  id: string; title: Localized; category: Localized; description: Localized;
+  image: string; url: string; source: string; highlights: Localized[];
+  tools: string[]; note: Localized;
+}[] = [
+  {
+    id: "gis", title: { en: "Geological GIS Explorer — Oman", ar: "مستكشف جيولوجيا عُمان ونظم المعلومات الجغرافية" },
+    category: { en: "Spatial data / Research", ar: "البيانات المكانية / البحث" },
+    description: { en: "A bilingual research and mapping workbench that organizes Oman's geological history, stratigraphy and petroleum context alongside practical spatial analysis.", ar: "منصة ثنائية اللغة تجمع تاريخ عُمان الجيولوجي وطبقاتها وسياق البترول مع أدوات التحليل المكاني." },
+    image: "/images/projects/gis-explorer.webp",
+    url: "https://abdulrahmanalqasmi.github.io/Geological-GIS-Explorer-Oman/",
+    source: "https://github.com/ABDULRAHMANALQASMI/Geological-GIS-Explorer-Oman",
+    highlights: [
+      { en: "Spatial imports: GeoJSON, KML, CSV, Shapefile", ar: "استيراد بيانات GeoJSON وKML وCSV وShapefile" },
+      { en: "Measurement, polygon intersection and cited geological catalog", ar: "القياس وتقاطع المضلعات وفهرس جيولوجي موثّق" }
+    ],
+    tools: ["GIS", "JavaScript", "GeoJSON", "Turf.js"],
+    note: { en: "Research prototype; dated public sources, not an authoritative live register.", ar: "نموذج بحثي بمصادر عامة مؤرخة، وليس سجلًا رسميًا مباشرًا." }
+  },
+  {
+    id: "mudlog", title: { en: "Mudlog Intelligence Studio", ar: "استوديو ذكاء تسجيل بيانات الآبار" },
+    category: { en: "Data products / Learning", ar: "منتجات البيانات / التعلّم" },
+    description: { en: "A bilingual interactive simulator for exploring drilling parameters, gas readings, lithology, training reports and operational data workflows.", ar: "محاكٍ تفاعلي ثنائي اللغة لاستكشاف معلمات الحفر وقراءات الغاز والليثولوجيا والتقارير التدريبية وسير البيانات التشغيلية." },
+    image: "/images/projects/mudlog-studio.webp",
+    url: "https://abdulrahmanalqasmi.github.io/mudlogging-intelligence-dashboard/",
+    source: "https://github.com/ABDULRAHMANALQASMI/mudlogging-intelligence-dashboard",
+    highlights: [
+      { en: "14 integrated pages and 8 educational calculators", ar: "١٤ صفحة متكاملة و٨ حاسبات تعليمية" },
+      { en: "Reproducible simulation, charts and CSV export", ar: "محاكاة قابلة للتكرار ورسوم بيانية وتصدير CSV" }
+    ],
+    tools: ["TypeScript", "Data visualization", "CSV", "IndexedDB"],
+    note: { en: "Training only. Uses synthetic well data; not an operational or safety system.", ar: "للتدريب فقط، ببيانات آبار اصطناعية؛ ليس نظام تشغيل أو سلامة." }
+  },
+];
+
 export type Certificate = {
   id: number;
   title: Localized;
@@ -228,9 +263,19 @@ export type Certificate = {
   image: string;
   preview?: string;
   year?: string;
+  note?: Localized;
 };
 /** The health cash form (archive #1) and HSE passport containing ID/QR (archive #12) are intentionally excluded. */
 export const certificates: Certificate[] = [
+  {
+    id: 23,
+    title: { en: "Overview of AI", ar: "نظرة عامة على الذكاء الاصطناعي" },
+    issuer: { en: "Huawei ICT Academy · Course completion", ar: "أكاديمية هواوي لتقنية المعلومات والاتصالات · إتمام دورة" },
+    category: "tech",
+    year: "2026",
+    image: "/certificates/certificate-23.webp",
+    note: { en: "Issued 6 December 2026. Course completion, not Huawei professional certification; verification details withheld for privacy.", ar: "صدرت في ٦ ديسمبر ٢٠٢٦. شهادة إتمام دورة وليست اعتماد هواوي المهني؛ حُجبت بيانات التحقق حفاظًا على الخصوصية." },
+  },
   {
     id: 2,
     title: { en: "Elements of AI", ar: "عناصر الذكاء الاصطناعي" },

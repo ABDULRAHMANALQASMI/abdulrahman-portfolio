@@ -29,6 +29,7 @@ import {
   education,
   certificates,
   projects,
+  digitalProjects,
   gallery,
   type Locale,
   type CertificateCategory,
@@ -36,37 +37,37 @@ import {
 
 const copy = {
   ar: {
-    nav: ["نبذة", "المهارات", "الخبرات", "الشهادات", "الأعمال", "التواصل"],
-    label: "الإدارة · البيانات · تنسيق المشاريع",
+    nav: ["المشاريع", "نبذة", "المهارات", "الخبرات", "الأعمال", "الشهادات", "التواصل"],
+    label: "العمليات · البيانات · المشاريع الرقمية",
     name: "عبدالرحمن محمد",
     surname: "القاسمي",
-    hero: "دقة في التفاصيل.\nوضوح في العمل.",
+    hero: "من البيانات إلى\nأثرٍ واضح.",
     intro:
-      "أجمع بين تنظيم السجلات الإدارية والمالية، وتنسيق المشاريع الرقمية، وإعداد التقارير. خلفية علمية تدعم الدقة، واهتمام بصري يساعد على تقديم المعلومات بوضوح.",
+      "أجمع بين الدقة العلمية ومراقبة البيانات التشغيلية وتنظيم السجلات وتنسيق المشاريع الرقمية، لتحويل المعلومات إلى أدوات وتقارير واضحة وقابلة للاستخدام.",
     cv: "تحميل السيرة العربية",
-    explore: "اكتشف خبراتي",
+    explore: "استعرض مشاريعي",
     location: "صحم / مسقط، سلطنة عُمان",
     portrait: "صورة عبدالرحمن القاسمي",
     profile: "ملف مهني",
     focus: "توجّه مهني",
-    focusText: "الإدارة والعمليات المؤسسية",
+    focusText: "العمليات والبيانات والمشاريع الرقمية",
     supporting: "خبرة داعمة في البيانات والجيولوجيا والتواصل البصري",
-    aboutLabel: "٠١ / نبذة مهنية",
+    aboutLabel: "٠٢ / نبذة مهنية",
     about: "التنظيم أساس العمل الجيد.",
     aboutText:
-      "أوجّه مساري نحو الفرص الإدارية التي تتطلب عناية بالسجلات والبيانات، ومتابعة المهام، وإعداد المراسلات والتقارير. اكتسبت خبرة في البيانات الإدارية والمالية لدى إشراقة أمل، وتنسيق المشاريع الرقمية في جامعة السلطان قابوس، وأعمل حاليًا في تسجيل بيانات الآبار لدى شركة نزوى للطاقة.",
+      "أعمل عند تقاطع العمليات والبيانات والتقنية. اكتسبت خبرة في السجلات الإدارية والمالية لدى إشراقة أمل، وتنسيق المشاريع الرقمية في جامعة السلطان قابوس، وأعمل حاليًا في مراقبة بيانات الآبار لدى شركة نزوى للطاقة. أستخدم خلفيتي العلمية والتواصل البصري لبناء حلول واضحة ومنظمة.",
     facts: ["سجلات دقيقة", "متابعة منظّمة", "تقارير واضحة"],
-    skillsLabel: "٠٢ / مجالات المساهمة",
+    skillsLabel: "٠٣ / مجالات المساهمة",
     skills: "ما أقدّمه لفريق العمل.",
     skillsSub: "مهارات تستند إلى الخبرات المسجّلة والتعلّم والتطبيق.",
-    expLabel: "٠٣ / الخبرات",
+    expLabel: "٠٤ / الخبرات",
     exp: "خبرة متنوّعة. قيمة مشتركة.",
     expSub:
-      "الخبرات الأقرب للمسار الإداري أولًا، يليها العمل الحالي في قطاع الطاقة.",
+      "العمل الحالي في قطاع الطاقة، ثم الخبرات الإدارية والرقمية.",
     related: "الخبرات الإدارية والرقمية",
     current: "العمل الحالي · قطاع الطاقة",
     edu: "المؤهل العلمي",
-    credsLabel: "٠٤ / التعليم والتطوير",
+    credsLabel: "٠٦ / التعليم والتطوير",
     creds: "معرفة تتّسع مع التجربة.",
     certs: "الشهادات والمشاركات",
     certSub:
@@ -90,10 +91,10 @@ const copy = {
     workLabel: "٠٥ / مساحة إبداعية",
     work: "جانب آخر من الحكاية.",
     workSub: "هوية بصرية وتصوير من الأرشيف الشخصي، إلى جانب المسار المهني.",
-    contactLabel: "٠٦ / لنتواصل",
+    contactLabel: "٠٧ / لنتواصل",
     contact: "لنبدأ حديثًا مهنيًا.",
     contactText:
-      "أرحّب بالتواصل بشأن الفرص الإدارية وتنظيم البيانات وتنسيق المشاريع.",
+      "أرحّب بالتواصل بشأن فرص العمليات والبيانات والتقنية والإدارة وتنسيق المشاريع، والتعاون الإبداعي.",
     email: "البريد الإلكتروني",
     phone: "الهاتف",
     cvTitle: "السيرة الذاتية",
@@ -109,44 +110,45 @@ const copy = {
   },
   en: {
     nav: [
+      "Projects",
       "About",
       "Capabilities",
       "Experience",
-      "Credentials",
       "Creative work",
+      "Credentials",
       "Contact",
     ],
-    label: "ADMINISTRATION · DATA · PROJECT COORDINATION",
+    label: "OPERATIONS · DATA · DIGITAL PROJECTS",
     name: "Abdulrahman",
     surname: "Al-Qasmi",
-    hero: "Care in the details.\nClarity in the work.",
+    hero: "From data to\nclear impact.",
     intro:
-      "Bringing together administrative and financial records, digital project coordination and reporting. A scientific foundation for accuracy, with a visual perspective that makes information clear.",
+      "I bring scientific precision, operational data monitoring, recordkeeping and digital project coordination together to turn information into useful tools and clear reporting.",
     cv: "Download English CV",
-    explore: "Explore experience",
+    explore: "Explore my projects",
     location: "Saham / Muscat, Sultanate of Oman",
     portrait: "Portrait of Abdulrahman Al-Qasmi",
     profile: "PROFESSIONAL PROFILE",
     focus: "CAREER DIRECTION",
-    focusText: "Administration & operations",
+    focusText: "Operations, data & digital projects",
     supporting: "Supported by data, geology and visual communication",
-    aboutLabel: "01 / PROFESSIONAL PROFILE",
+    aboutLabel: "02 / PROFESSIONAL PROFILE",
     about: "Good work starts with structure.",
     aboutText:
-      "I am focusing my career on administrative opportunities that call for careful recordkeeping, task follow-up, correspondence and reporting. My experience spans administrative and financial data at Ishraqat Amal, digital project coordination at Sultan Qaboos University, and my current mud logging role at Nizwa Energy.",
+      "I work at the intersection of operations, data and technology. My experience spans administrative and financial records at Ishraqat Amal, digital project coordination at Sultan Qaboos University and current wellsite data monitoring at Nizwa Energy. I combine scientific training with visual communication to build clear, structured solutions.",
     facts: ["Accurate records", "Organized follow-up", "Clear reporting"],
-    skillsLabel: "02 / CAPABILITIES",
+    skillsLabel: "03 / CAPABILITIES",
     skills: "What I bring to a team.",
     skillsSub:
       "Capabilities grounded in recorded experience, learning and practice.",
-    expLabel: "03 / EXPERIENCE",
+    expLabel: "04 / EXPERIENCE",
     exp: "Different settings. Shared purpose.",
     expSub:
-      "Administrative and digital experience first, followed by my current energy-sector role.",
+      "My current energy-sector role, followed by administrative and digital experience.",
     related: "ADMINISTRATIVE & DIGITAL EXPERIENCE",
     current: "CURRENT ROLE · ENERGY SECTOR",
     edu: "EDUCATION",
-    credsLabel: "04 / EDUCATION & DEVELOPMENT",
+    credsLabel: "06 / EDUCATION & DEVELOPMENT",
     creds: "A foundation. Always growing.",
     certs: "Certificates & participation",
     certSub:
@@ -171,10 +173,10 @@ const copy = {
     work: "Another side of the story.",
     workSub:
       "Personal visual identity and photography alongside my professional career.",
-    contactLabel: "06 / CONNECT",
+    contactLabel: "07 / CONNECT",
     contact: "Let’s start a professional conversation.",
     contactText:
-      "I welcome conversations about administrative opportunities, data organization and project coordination.",
+      "I welcome opportunities across operations, data, technology, administration and digital project coordination, as well as creative collaboration.",
     email: "Email",
     phone: "Phone",
     cvTitle: "Curriculum vitae",
@@ -190,11 +192,12 @@ const copy = {
   },
 };
 const anchors = [
+  "projects",
   "about",
   "capabilities",
   "experience",
-  "credentials",
   "work",
+  "credentials",
   "contact",
 ];
 const categories: Array<"all" | CertificateCategory> = [
@@ -231,7 +234,7 @@ export default function Portfolio() {
       ),
     [category, query],
   );
-  const visible = expanded ? filtered : filtered.slice(0, 6);
+  const visible = expanded ? filtered : filtered.slice(0, 3);
   useEffect(() => {
     const param = new URLSearchParams(location.search).get("lang");
     let saved: string | null = null;
@@ -246,8 +249,8 @@ export default function Portfolio() {
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
     document.title =
       locale === "ar"
-        ? "عبدالرحمن القاسمي | الإدارة والبيانات"
-        : "Abdulrahman Al-Qasmi | Administration & Data";
+        ? "عبدالرحمن القاسمي | العمليات والبيانات والمشاريع الرقمية"
+        : "Abdulrahman Al-Qasmi | Operations · Data · Digital Projects";
     try {
       localStorage.setItem("aq-locale", locale);
     } catch {}
@@ -337,30 +340,31 @@ export default function Portfolio() {
               <span />
               {t.label}
             </p>
-            <p className="hero-name">
+            <h1 className="hero-name">
               {t.name} <strong>{t.surname}</strong>
-            </p>
-            <h1>
+            </h1>
+            <p className="hero-statement">
               {t.hero.split("\n").map((line, i) => (
                 <span key={line} className={i ? "accent" : ""}>
                   {line}
                 </span>
               ))}
-            </h1>
+            </p>
             <p className="hero-intro">{t.intro}</p>
             <div className="hero-actions">
-              <a
-                className="button primary"
-                href={asset(identity.cv[locale])}
-                download
-              >
-                <Download size={18} />
-                {t.cv}
-              </a>
-              <a className="text-link" href="#experience">
+              <a className="button primary" href="#projects">
                 {t.explore}
                 <ArrowUpRight size={18} />
               </a>
+              <a className="button outline" href={asset(identity.cv[locale])} download>
+                <Download size={18} />
+                {t.cv}
+              </a>
+            </div>
+            <div className="hero-proof">
+              <span><strong>02</strong>{locale === "ar" ? "مشروعان رقميان" : "Digital projects"}</span>
+              <span><strong>21</strong>{locale === "ar" ? "شهادة ومشاركة" : "Credentials"}</span>
+              <span><strong>SQU</strong>{locale === "ar" ? "بكالوريوس العلوم" : "BSc graduate"}</span>
             </div>
             <p className="location">
               <span className="location-dot" />
@@ -383,7 +387,7 @@ export default function Portfolio() {
             </div>
             <div className="portrait-bottom">
               <span>{t.profile}</span>
-              <span dir="ltr">OMAN — 2026</span>
+              <span dir="ltr">OMAN — 2027</span>
             </div>
             <div className="portrait-stamp" aria-hidden="true">
               AQ<span>.</span>
@@ -395,11 +399,42 @@ export default function Portfolio() {
             <span className="eyebrow">{t.focus}</span>
             <strong>{t.focusText}</strong>
             <span>{t.supporting}</span>
-            <a href="#about" aria-label={t.nav[0]}>
+            <a href="#about" aria-label={t.nav[1]}>
               <ArrowDown size={22} />
             </a>
           </div>
         </div>
+        <section id="projects" className="section wrap featured-projects">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">{locale === "ar" ? "٠١ / مشاريع مختارة" : "01 / SELECTED PROJECTS"}</p>
+              <h2>{locale === "ar" ? "أفكار تتحوّل إلى أدوات." : "Ideas turned into useful tools."}</h2>
+            </div>
+            <p>{locale === "ar" ? "تطبيقات عملية للبيانات والتحليل والتجربة الرقمية. شاهد ما يمكن أن أقدّمه." : "Practical explorations in data, analysis and digital products. Explore the work behind the profile."}</p>
+          </div>
+          <div className="featured-grid">
+            {digitalProjects.map((p, index) => (
+              <article className="feature-card" key={p.id}>
+                <a href={p.url} target="_blank" rel="noreferrer" className="feature-image" aria-label={p.title[locale]}>
+                  <div className="preview-chrome" aria-hidden="true"><i/><i/><i/><span>AQ / 0{index + 1}</span></div>
+                  <img src={asset(p.image)} alt={p.title[locale]} width="1100" height="688" loading="lazy"/>
+                </a>
+                <div className="feature-copy">
+                  <p className="eyebrow">{p.category[locale]}</p>
+                  <h3>{p.title[locale]}</h3>
+                  <p>{p.description[locale]}</p>
+                  <ul>{p.highlights.map(h => <li key={h.en}><Check size={16}/>{h[locale]}</li>)}</ul>
+                  <div className="feature-tags">{p.tools.map(tool => <span key={tool} dir="ltr">{tool}</span>)}</div>
+                  <p className="feature-note">{p.note[locale]}</p>
+                  <div className="feature-actions">
+                    <a className="button primary" href={p.url} target="_blank" rel="noreferrer">{locale === "ar" ? "جرّب المشروع" : "Live project"} <ArrowUpRight size={16}/></a>
+                    <a className="text-link" href={p.source} target="_blank" rel="noreferrer">{locale === "ar" ? "الكود والمصادر" : "Source & docs"} <ArrowUpRight size={16}/></a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
         <section id="about" className="section wrap about">
           <div>
             <p className="eyebrow">{t.aboutLabel}</p>
@@ -470,15 +505,15 @@ export default function Portfolio() {
           <div className="experience-layout">
             <aside>
               <span className="section-number" aria-hidden="true">
-                03
+                04
               </span>
               <p>{t.label}</p>
             </aside>
             <div className="jobs">
-              {[experience[1], experience[2], experience[0]].map((job, i) => (
+              {experience.map((job, i) => (
                 <article className="job" key={job.role.en}>
                   <p className="job-kind">
-                    {i === 0 ? t.related : i === 2 ? t.current : ""}
+                    {i === 0 ? t.current : i === 1 ? t.related : ""}
                   </p>
                   <div className="job-heading">
                     <div>
@@ -496,6 +531,62 @@ export default function Portfolio() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+        <section id="work" className="section wrap">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">{t.workLabel}</p>
+              <h2>{t.work}</h2>
+            </div>
+            <p>{t.workSub}</p>
+          </div>
+          <div className="work-grid">
+            {projects.map((p) => (
+              <article className="work" key={p.id}>
+                <a
+                  href={asset(p.image)}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${p.title[locale]} · ${t.original}`}
+                >
+                  <img
+                    src={asset(p.image)}
+                    alt={p.title[locale]}
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <span>
+                    <ArrowUpRight size={24} />
+                  </span>
+                </a>
+                <p className="eyebrow">
+                  {p.category[locale]} / {p.meta[locale]}
+                </p>
+                <h3>{p.title[locale]}</h3>
+                <p>{p.description[locale]}</p>
+              </article>
+            ))}
+          </div>
+          <div className="archive">
+            {gallery.map((g) => (
+              <a
+                href={asset(g.image)}
+                key={g.image}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${g.alt[locale]} · ${t.original}`}
+              >
+                <img
+                  src={asset(g.image)}
+                  alt={g.alt[locale]}
+                  width="400"
+                  height="400"
+                  loading="lazy"
+                />
+              </a>
+            ))}
           </div>
         </section>
         <section id="credentials" className="section credentials">
@@ -594,7 +685,7 @@ export default function Portfolio() {
               ))}
             </div>
             {filtered.length === 0 && <p className="empty">{t.empty}</p>}
-            {filtered.length > 6 && (
+            {filtered.length > 3 && (
               <div className="show-more">
                 <button
                   className="button outline"
@@ -606,62 +697,6 @@ export default function Portfolio() {
                 </button>
               </div>
             )}
-          </div>
-        </section>
-        <section id="work" className="section wrap">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{t.workLabel}</p>
-              <h2>{t.work}</h2>
-            </div>
-            <p>{t.workSub}</p>
-          </div>
-          <div className="work-grid">
-            {projects.map((p) => (
-              <article className="work" key={p.id}>
-                <a
-                  href={asset(p.image)}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${p.title[locale]} · ${t.original}`}
-                >
-                  <img
-                    src={asset(p.image)}
-                    alt={p.title[locale]}
-                    width="800"
-                    height="600"
-                    loading="lazy"
-                  />
-                  <span>
-                    <ArrowUpRight size={24} />
-                  </span>
-                </a>
-                <p className="eyebrow">
-                  {p.category[locale]} / {p.meta[locale]}
-                </p>
-                <h3>{p.title[locale]}</h3>
-                <p>{p.description[locale]}</p>
-              </article>
-            ))}
-          </div>
-          <div className="archive">
-            {gallery.map((g) => (
-              <a
-                href={asset(g.image)}
-                key={g.image}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${g.alt[locale]} · ${t.original}`}
-              >
-                <img
-                  src={asset(g.image)}
-                  alt={g.alt[locale]}
-                  width="400"
-                  height="400"
-                  loading="lazy"
-                />
-              </a>
-            ))}
           </div>
         </section>
         <section id="contact" className="section contact">
@@ -716,7 +751,7 @@ export default function Portfolio() {
         <a className="brand" href="#home" aria-label={t.top} dir="ltr">
           AQ.
         </a>
-        <p>© 2026 {t.rights}</p>
+        <p>© 2027 {t.rights}</p>
         <a href="#home">
           {t.top}
           <ArrowUp size={17} />
@@ -774,6 +809,7 @@ export default function Portfolio() {
               <div>
                 <p>{selected.issuer[locale]}</p>
                 <p id="dialog-help">{t.help}</p>
+                {selected.note && <p className="certificate-note">{selected.note[locale]}</p>}
                 <a
                   href={asset(selected.image)}
                   target="_blank"
