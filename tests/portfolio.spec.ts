@@ -109,3 +109,25 @@ test("Language switch, mobile menu, skip link and reduced motion", async ({
     ),
   ).toBe("auto");
 });
+
+
+test("AQ Motion: scroll depth and motion toggle", async ({ page }) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("?lang=en");
+  await expect(page.locator(".portfolio")).toHaveAttribute("data-motion","on");
+  await expect(page.locator(".edition-pill").first()).toContainText("MOTION EDITION");
+  await page.locator("#projects").scrollIntoViewIfNeeded();
+  await expect.poll(() => page.locator(".portfolio").evaluate(el => parseFloat((el as HTMLElement).style.getPropertyValue("--scroll-progress")))).toBeGreaterThan(0);
+  const toggle=page.locator(".motion-toggle");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed","false");
+  await expect(page.locator(".portfolio")).not.toHaveAttribute("data-motion","on");
+  await page.reload();
+  await expect(toggle).toHaveAttribute("aria-pressed","false");
+  await toggle.click();
+  await expect(page.locator(".portfolio")).toHaveAttribute("data-motion","on");
+  await page.emulateMedia({ reducedMotion:"reduce" });
+  await expect(toggle).toBeDisabled();
+  await expect(page.locator(".portfolio")).not.toHaveAttribute("data-motion","on");
+});
