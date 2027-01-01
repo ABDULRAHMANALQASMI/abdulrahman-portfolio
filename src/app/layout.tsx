@@ -11,9 +11,11 @@ import "@fontsource/manrope/800.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Abdulrahman Al-Qasmi | Administration · Data · Coordination",
+  title: "Abdulrahman Al-Qasmi | Operations · Data · Digital Projects",
   description:
-    "The bilingual portfolio of Abdulrahman Mohammed Al-Qasmi, an Omani professional with experience in administrative records, financial data, digital project coordination and wellsite reporting.",
+    "The bilingual portfolio of Abdulrahman Mohammed Al-Qasmi, an Omani professional with experience in operational data, administrative records, digital project coordination and wellsite reporting, featuring two interactive digital projects.",
+  metadataBase: new URL("https://abdulrahmanalqasmi.github.io/abdulrahman-portfolio/"),
+  openGraph: { title: "AQ — Abdulrahman Al-Qasmi", description: "Operations · Data · Digital Projects | Oman", images: ["/abdulrahman-portfolio/images/portrait-main.webp"], type: "website" },
   applicationName: "AQ. Portfolio",
   keywords: [
     "Abdulrahman Al-Qasmi",

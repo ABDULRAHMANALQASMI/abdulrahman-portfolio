@@ -50,10 +50,11 @@ for (const banned of ["certificate-01.webp", "certificate-12.webp"]) {
   if (existsSync(join(publicDir, "certificates", banned)))
     problems.push(`Private document published: ${banned}`);
 }
-if (component.includes("github.com/") || content.includes("github:"))
-  problems.push(
-    "A GitHub profile URL was added without explicit confirmation.",
-  );
+const githubLinks = [...content.matchAll(/https:\/\/github\.com\/[^"\s]+/g)].map(m => m[0]);
+for (const url of githubLinks) {
+  if (!["https://github.com/ABDULRAHMANALQASMI/Geological-GIS-Explorer-Oman", "https://github.com/ABDULRAHMANALQASMI/mudlogging-intelligence-dashboard"].includes(url))
+    problems.push("Unapproved GitHub project URL: " + url);
+}
 for (const file of readdirSync(join(publicDir, "certificates"))) {
   if (!/\.webp$/.test(file))
     problems.push(`Unexpected certificate file: ${file}`);

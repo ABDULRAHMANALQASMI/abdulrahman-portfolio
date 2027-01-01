@@ -19,7 +19,7 @@ for (const lang of ["ar", "en"]) {
         lang === "ar" ? "rtl" : "ltr",
       );
       await expect(page.locator("h1")).toContainText(
-        lang === "ar" ? "دقة في التفاصيل" : "Care in the details",
+        lang === "ar" ? "عبدالرحمن محمد" : "Abdulrahman",
       );
       expect(
         await page.evaluate(
@@ -47,7 +47,9 @@ for (const lang of ["ar", "en"]) {
   }) => {
     await page.goto(`?lang=${lang}`);
     const cards = page.locator(".certificate");
-    await expect(cards).toHaveCount(6);
+    await expect(cards).toHaveCount(3);
+    await expect(cards.first()).toContainText(lang === "ar" ? "نظرة عامة" : "Overview of AI");
+    await expect(page.locator(".feature-card")).toHaveCount(2);
     await page.locator(".search input").fill("Cybersecurity");
     await expect(cards).toHaveCount(1);
     await cards.first().click();
@@ -70,7 +72,7 @@ for (const lang of ["ar", "en"]) {
     await expect(cards).toHaveCount(3);
     await page.locator(".filters button").first().click();
     await page.locator(".show-more button").click();
-    await expect(cards).toHaveCount(20);
+    await expect(cards).toHaveCount(21);
     for (const href of await page
       .locator("a[download]")
       .evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).href))) {

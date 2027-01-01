@@ -35,3 +35,9 @@ Ten sideways certificate scans have upright derivatives in `public/certificate-p
 ## CV generation
 
 `npm run cv:build` reads the same localized experience and skills as the website, embeds local fonts and generates two tagged, searchable two-page PDFs plus printable HTML versions. The original CVs are retained separately. Chrome is used for Arabic shaping and bidirectional text. No external font request is needed.
+
+## V6 (January 2027)
+
+- The approved January portfolio review broadens the career direction, adds the owner’s confirmed Excel proficiency and two original repository work samples, updates the Nizwa start date and degree wording to match the reviewed CV information. Prior V5 content and CVs remain recoverable from the previous commit and backup branch.
+- Huawei ICT Academy — Overview of AI, certificate of course completion issued 6 December 2026. Public derivative with verification code and QR withheld; original PDF remains privately held. No Huawei professional certification is claimed.
+- Mudlog preview comes from the original project repository; GIS preview is from the original project. Both project links returned HTTP 200 during the review. Both projects are prototypes/training work, not operational systems.
